@@ -1,28 +1,371 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Victor Chen | Robotics Engineer</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 760px;
-           margin: 40px auto; padding: 0 20px; line-height: 1.6; }
-    .project { border-top: 1px solid #ddd; padding: 20px 0; }
-    img { max-width: 100%; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victor Chen | Robotics engineer</title>
+<meta name="description" content="Victor Chen, robotics engineer working on computer vision and robot software.">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans@5/latin-600.css">
+
+<style>
+/* =====================================================
+   1. COLOURS AND FONTS: change the look of the site here
+   Every other colour is mixed from --main and --accent.
+   Keep one light and one dark so the text stays readable.
+   ===================================================== */
+:root {
+  --main:   #89CFF0;   /* baby blue: background */
+  --accent: #650000;   /* maroon: text, buttons, thesis section */
+
+  --font-title: "Instrument Serif", Georgia, serif;
+  --font-text:  "Instrument Sans", Arial, sans-serif;
+}
+
+/* =====================================================
+   2. STYLES: no need to edit below to change colours
+   ===================================================== */
+:root {
+  --tint: color-mix(in srgb, var(--main) 88%, var(--accent));
+  --line: color-mix(in srgb, var(--main) 65%, var(--accent));
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--main); color: var(--accent);
+       font: 400 1.0625rem/1.6 var(--font-text); }
+h1, h2, h3 { font-family: var(--font-title); font-weight: 400; margin: 0;
+             line-height: 1.02; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: clamp(2.6rem, 6vw, 4.5rem); }
+h3 { font-size: clamp(1.9rem, 3vw, 2.5rem); }
+p { margin: 0 0 1em; max-width: 62ch; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+
+/* menu */
+.menu { position: sticky; top: 0; z-index: 5; background: var(--main);
+        border-bottom: 1px solid var(--line); }
+.menu .wrap { display: flex; justify-content: space-between; align-items: center;
+              gap: 20px; min-height: 60px; }
+.menu a { text-decoration: none; padding: 8px 0; }
+.menu a:hover { text-decoration: underline; }
+.menu nav { display: flex; gap: clamp(14px, 3vw, 32px); }
+.menu .name { font: 400 1.5rem/1 var(--font-title); white-space: nowrap; }
+
+/* buttons */
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.button { display: inline-block; padding: 12px 22px; border: 2px solid currentColor;
+          font-weight: 600; text-decoration: none; }
+.button.solid { background: var(--accent); color: var(--main); border-color: var(--accent); }
+.button:hover { text-decoration: underline; }
+
+/* opening screen */
+.hero .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(28px, 5vw, 72px);
+              align-items: center; padding-block: clamp(40px, 7vw, 88px); }
+.hero h1 { font-size: clamp(4.4rem, 12vw, 9.5rem); line-height: .84; }
+.hero .intro { font-size: 1.25rem; line-height: 1.45; margin-top: 28px; max-width: 32ch; }
+.finder { margin: 0; }
+.finder .view { display: block; width: 100%; background: var(--accent); color: var(--main);
+                cursor: crosshair; touch-action: pan-y; }
+.finder svg { display: block; width: 100%; }
+.finder output { display: block; padding: 0 20px 18px; font-weight: 600; min-height: 2.8em; }
+.finder figcaption { margin-top: 12px; font-size: .95rem; max-width: 56ch; }
+
+/* thesis */
+.thesis { background: var(--accent); color: var(--main); padding-block: clamp(56px, 8vw, 104px); }
+.thesis .lead { font-size: 1.25rem; line-height: 1.5; margin: 22px 0 36px; }
+.thesis .columns { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(32px, 6vw, 80px); margin-top: 44px; }
+.thesis h3 { margin-bottom: 18px; }
+.steps { margin: 0; padding: 0; list-style-position: inside; }
+.steps li { padding: 14px 0; border-top: 1px solid currentColor; max-width: 62ch; }
+.steps li::marker { font-weight: 600; }
+.results { margin: 0; }
+.results div { border-top: 1px solid currentColor; padding: 14px 0; }
+.results dt { font-size: .95rem; }
+.results dd { margin: 4px 0 0; font: 400 1.9rem/1.1 var(--font-title); }
+
+/* projects */
+.projects, .about { padding-block: clamp(56px, 8vw, 104px); }
+.projects h2 { margin-bottom: 36px; }
+.project { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(24px, 4vw, 56px);
+           padding-block: 36px; border-top: 1px solid var(--line); }
+.project h3 { margin-bottom: 14px; }
+.tools { font-weight: 600; }
+summary { cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; padding: 6px 0; }
+details p { margin-top: 10px; }
+
+/* videos */
+.video { position: relative; aspect-ratio: 16 / 9; background: var(--tint); overflow: hidden; }
+.video > video, .video > iframe, .video > button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video > video { background: var(--accent); object-fit: contain; }
+.video > button { padding: 0; cursor: pointer; background: var(--accent) center / cover; }
+.video > button span { position: absolute; left: 20px; bottom: 20px; padding: 12px 22px;
+                       background: var(--main); color: var(--accent); font: 600 1rem var(--font-text); }
+.thesis .video { background: color-mix(in srgb, var(--accent) 86%, var(--main)); }
+.empty { position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
+         padding: 20px; border: 2px dashed currentColor; }
+.empty b { font: 400 1.7rem/1.1 var(--font-title); }
+
+/* anything still to fill in: dashed so you can spot it */
+.todo { outline: 2px dashed currentColor; outline-offset: 3px; }
+
+/* about */
+.about { border-top: 1px solid var(--line); }
+.about .columns { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 6vw, 80px); }
+.facts { margin: 28px 0 0; }
+.facts div { display: grid; grid-template-columns: 9rem 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; }
+
+/* contact */
+.contact { background: var(--accent); color: var(--main); padding-block: clamp(48px, 7vw, 88px); }
+.contact .todo { outline-color: var(--main); }
+.contact .solid { background: var(--main); color: var(--accent); border-color: var(--main); }
+
+@media (max-width: 820px) {
+  .hero .wrap, .thesis .columns, .project, .about .columns { grid-template-columns: 1fr; }
+  .menu .name { display: none; }
+  .menu nav { width: 100%; justify-content: space-between; }
+}
+@media (max-width: 480px) { .facts div { grid-template-columns: 1fr; gap: 2px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
 </head>
 <body>
-  <h1>Victor Chen</h1>
-  <p>Robotics engineer working on computer vision and robot software.</p>
-  <p><a href="https://github.com/YOUR-USERNAME">GitHub</a> |
-     <a href="YOUR-LINKEDIN-URL">LinkedIn</a></p>
 
-  <h2>Projects</h2>
-  <div class="project">
-    <h3>Camera alignment system (bachelor thesis)</h3>
-    <p>Guides a camera operator to reproduce a reference photo, live,
-       on a Raspberry Pi CM4.</p>
-    <p>Python, OpenCV, IMU</p>
+<header class="menu">
+  <div class="wrap">
+    <a class="name" href="#top">Victor Chen</a>
+    <nav aria-label="Main">
+      <a href="#thesis">Thesis</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
+</header>
+
+<main id="top">
+
+<!-- ============ OPENING SCREEN ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Victor Chen</h1>
+      <p class="intro">Robotics engineer working on computer vision and robot software.</p>
+      <div class="buttons">
+        <a class="button solid" href="#projects">See projects</a>
+        <!-- CV: upload it as files/cv.pdf, then write href="files/cv.pdf" -->
+        <a class="button" href="">Download CV</a>
+      </div>
+    </div>
+
+    <figure class="finder">
+      <div class="view" id="view" tabindex="0" role="application"
+           aria-label="Alignment demo. Use the arrow keys to line up the two drawings.">
+        <svg viewBox="0 0 560 380" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <g id="arm">
+              <path d="M205 292h150M232 292v-26h72v26M268 266v-24"/>
+              <circle cx="268" cy="224" r="18"/>
+              <path d="M260 208l-42-72M282 212l-40-70"/>
+              <circle cx="226" cy="126" r="15"/>
+              <path d="M240 120l84-26M243 134l86-26"/>
+              <circle cx="338" cy="98" r="12"/>
+              <path d="M340 110v24M324 134h32M324 134v22M356 134v22"/>
+              <path d="M322 176h36v34h-36z"/>
+            </g>
+          </defs>
+          <path stroke-width="3" d="M24 60V24h36M500 24h36v36M536 320v36h-36M60 356H24v-36"/>
+          <use href="#arm" stroke-width="2" stroke-dasharray="3 8" opacity=".75"/>
+          <g id="live"><use href="#arm" stroke-width="5"/></g>
+        </svg>
+        <output id="guide" aria-live="polite"></output>
+      </div>
+      <figcaption>Move your cursor or finger over the frame to line up the live view with the dotted reference. My thesis guides a camera operator through this same task.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ THESIS ============
+     HOW VIDEOS WORK (same for every project):
+     data-video=""                                    shows a placeholder
+     data-video="videos/thesis.mp4"                   plays a file from your repository
+     data-video="https://youtu.be/XXXXXXXXXXX"        plays a YouTube video
+     data-poster="images/thesis.jpg"                  optional cover picture
+-->
+<section class="thesis" id="thesis">
+  <div class="wrap">
+    <h2>Getting the same camera shot twice</h2>
+    <p class="lead">My bachelor thesis at Universidad Carlos III de Madrid. The system compares a live camera with a reference photo and tells the operator how to move until both match. It is designed for film production and runs on a Raspberry Pi CM4.</p>
+
+    <div class="video" data-video="" data-poster="" data-title="Thesis demo"></div>
+
+    <div class="columns">
+      <div>
+        <h3>How it works</h3>
+        <ol class="steps">
+          <li><strong>Find the shot.</strong> ORB features and a robust homography estimate how far the camera is from the reference.</li>
+          <li><strong>Lock on.</strong> Once the view is close enough, the system switches to fine tracking.</li>
+          <li><strong>Fine-tune.</strong> ECC and Lucas-Kanade optical flow measure the last small movements.</li>
+        </ol>
+        <p>A motion sensor handles roll and pitch, while the camera handles yaw and position, so the two never give conflicting instructions.</p>
+      </div>
+      <div>
+        <h3>Results</h3>
+        <dl class="results">
+          <div><dt>Final alignment error</dt><dd><span class="todo">Add number</span></dd></div>
+          <div><dt>Speed on the CM4</dt><dd><span class="todo">Add number</span></dd></div>
+          <div><dt>Time to align a shot</dt><dd><span class="todo">Add number</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="projects" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+
+    <!-- PROJECT START: copy from here to PROJECT END to add another -->
+    <article class="project">
+      <div class="video" data-video="" data-poster="" data-title="Robotic arm demo"></div>
+      <div>
+        <h3>Teleoperated robotic arm</h3>
+        <p>A robotic arm controlled remotely by a person.</p>
+        <p class="tools"><span class="todo">Add tools used</span></p>
+        <details>
+          <summary>More about this project</summary>
+          <p><span class="todo">Add the problem, what you built and the result.</span></p>
+        </details>
+      </div>
+    </article>
+    <!-- PROJECT END -->
+
+    <article class="project">
+      <div class="video" data-video="" data-poster="" data-title="Fire-detection drone demo"></div>
+      <div>
+        <h3>Fire-detection drone</h3>
+        <p>An autonomous drone that looks for fires.</p>
+        <p class="tools"><span class="todo">Add tools used</span></p>
+        <details>
+          <summary>More about this project</summary>
+          <p><span class="todo">Add the problem, what you built and the result.</span></p>
+        </details>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="video" data-video="" data-poster="" data-title="Virtual commissioning demo"></div>
+      <div>
+        <h3>Virtual commissioning</h3>
+        <p>An automated system built and tested in simulation.</p>
+        <p class="tools">Siemens NX</p>
+        <details>
+          <summary>More about this project</summary>
+          <p><span class="todo">Add the problem, what you built and the result.</span></p>
+        </details>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap columns">
+    <h2>About me</h2>
+    <div>
+      <p>I studied Robotics Engineering at Universidad Carlos III de Madrid. I like building robot software that works on real hardware, and I also have experience with data pipelines and dashboards.</p>
+      <dl class="facts">
+        <div><dt>Programming</dt><dd>Python, C, C++</dd></div>
+        <div><dt>Robotics</dt><dd>ROS, OpenCV, PID control, Raspberry Pi</dd></div>
+        <div><dt>Simulation</dt><dd>MATLAB, Webots, RobotStudio, Siemens NX</dd></div>
+        <div><dt>Languages</dt><dd>Spanish, English, Mandarin Chinese</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ CONTACT ============ -->
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="buttons">
+      <!-- Email: write href="mailto:you@example.com" -->
+      <a class="button solid" href="">Email</a>
+      <!-- LinkedIn: paste your full profile link -->
+      <a class="button" href="">LinkedIn</a>
+      <a class="button" href="https://github.com/jinvictorchen">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Marks links that still have no address */
+document.querySelectorAll('a[href=""]').forEach(a => {
+  a.removeAttribute('href');
+  a.classList.add('todo');
+  a.textContent += ' (add link)';
+});
+
+/* Fills each video box */
+document.querySelectorAll('.video').forEach(box => {
+  const src = box.dataset.video.trim(), poster = box.dataset.poster || '', title = box.dataset.title || 'Project video';
+  const add = (tag, props) => box.appendChild(Object.assign(document.createElement(tag), props));
+  if (!src) {
+    const e = add('div', { className: 'empty' });
+    e.append(Object.assign(document.createElement('b'), { textContent: title }), 'Video goes here');
+    return;
+  }
+  const yt = src.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/);
+  if (yt) {
+    const b = add('button', { type: 'button' });
+    b.setAttribute('aria-label', 'Play video: ' + title);
+    b.style.backgroundImage = `url("${poster || `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg`}")`;
+    b.append(Object.assign(document.createElement('span'), { textContent: 'Play video' }));
+    b.onclick = () => { b.remove(); add('iframe', { title, allow: 'autoplay; fullscreen', allowFullscreen: true,
+      referrerPolicy: 'strict-origin-when-cross-origin',
+      src: `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1` }).focus(); };
+  } else {
+    const v = add('video', { controls: true, playsInline: true, preload: 'metadata', src });
+    if (poster) v.poster = poster;
+    v.setAttribute('aria-label', title);
+  }
+});
+
+/* Alignment demo on the opening screen */
+(() => {
+  const view = document.getElementById('view'), live = document.getElementById('live'), guide = document.getElementById('guide');
+  let x = 62, y = -34;
+  const draw = () => {
+    x = Math.max(-110, Math.min(110, x)); y = Math.max(-70, Math.min(70, y));
+    const done = Math.hypot(x, y) < 7, dx = done ? 0 : x, dy = done ? 0 : y, r = Math.round(dx / 9);
+    live.setAttribute('transform', `translate(${dx} ${dy}) rotate(${r} 280 200)`);
+    const s = [];
+    if (Math.abs(dx) >= 1) s.push(`${Math.abs(Math.round(dx))} px ${dx > 0 ? 'left' : 'right'}`);
+    if (Math.abs(dy) >= 1) s.push(`${Math.abs(Math.round(dy))} px ${dy > 0 ? 'up' : 'down'}`);
+    const text = done ? 'Aligned. This is the shot.' : `Move ${s.join(' and ')}` + (r ? `, rotate ${Math.abs(r)}°` : '');
+    if (guide.textContent !== text) guide.textContent = text;
+  };
+  view.addEventListener('pointermove', e => {
+    const b = view.querySelector('svg').getBoundingClientRect();
+    x = ((e.clientX - b.left) / b.width - .5) * 240;
+    y = ((e.clientY - b.top) / b.height - .5) * 160;
+    draw();
+  });
+  view.addEventListener('keydown', e => {
+    const k = { ArrowLeft: [-6, 0], ArrowRight: [6, 0], ArrowUp: [0, -6], ArrowDown: [0, 6] }[e.key];
+    if (!k) return;
+    e.preventDefault(); x += k[0]; y += k[1]; draw();
+  });
+  draw();
+})();
+</script>
 </body>
 </html>
